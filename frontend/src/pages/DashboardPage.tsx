@@ -334,7 +334,7 @@ export default function DashboardPage() {
 
       {/* Time Slider */}
       <motion.div variants={fadeUp}>
-        <TimeSlider startYear={2010} endYear={2026} onChange={handlePeriodChange} />
+        <TimeSlider startYear={2010} onChange={handlePeriodChange} />
       </motion.div>
     </motion.div>
   );

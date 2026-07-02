@@ -11,7 +11,7 @@ interface TimeSliderProps {
 
 export default function TimeSlider({
   startYear = 2010,
-  endYear = 2026,
+  endYear = new Date().getFullYear(),
   onChange,
   className = "",
 }: TimeSliderProps) {
