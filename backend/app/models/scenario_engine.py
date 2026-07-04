@@ -41,9 +41,9 @@ def _safe_numeric(value: object, default: float = 0.0) -> float:
 
 # Accommodation indicators used as features
 ACCOM_INDICATORS = {
-    "alojatur_ocupacion": "room_occ",
-    "alojatur_ocupacion_plazas": "bed_occ",
-    "alojatur_adr": "adr",
+    "alojatur_habitaciones_ocupacion": "room_occ",
+    "alojatur_plazas_ocupacion": "bed_occ",
+    "alojatur_tarifa_adr": "adr",
     "alojatur_ingresos": "total_revenue",
     "alojatur_pernoctaciones": "overnight_stays",
 }
@@ -80,6 +80,8 @@ def _load_feature_data(db: Session) -> pd.DataFrame:
         ).fetchall()
         vals = {r.period: r.value for r in rows if re.match(r"^\d{4}-\d{2}$", r.period)}
         df[col_name] = df.index.map(lambda p, v=vals: v.get(p))
+        if not vals:
+            logger.warning("Scenario engine: no data for indicator '%s'", indicator)
 
     return df
 
