@@ -105,14 +105,28 @@ def _upsert_microdata(db: Session, records: list[dict[str, Any]]) -> int:
 
 def _trigger_retraining(db: Session, reason: str):
     """Trigger model retraining after new data is detected."""
+    started_at = datetime.now(timezone.utc).isoformat()
     try:
         from app.models.trainer import ModelTrainer
 
         logger.info("Triggering model retraining: %s", reason)
         trainer = ModelTrainer()
         trainer.train_all(db)
+        finished_at = datetime.now(timezone.utc).isoformat()
+        _log_pipeline_run(
+            db, "models", "retraining", "success",
+            started_at=started_at, finished_at=finished_at,
+        )
+        db.commit()
         logger.info("Model retraining complete.")
-    except Exception:
+    except Exception as exc:
+        finished_at = datetime.now(timezone.utc).isoformat()
+        _log_pipeline_run(
+            db, "models", "retraining", "error",
+            error_message=str(exc),
+            started_at=started_at, finished_at=finished_at,
+        )
+        db.commit()
         logger.exception("Model retraining failed.")
 
 
