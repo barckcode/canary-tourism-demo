@@ -1,3 +1,5 @@
+
+
 # Tenerife Tourism Intelligence
 
 [![Release](https://img.shields.io/github/v/release/barckcode/canary-tourism-demo)](https://github.com/barckcode/canary-tourism-demo/releases)
@@ -75,7 +77,7 @@ cd canary-tourism-demo
 docker compose up -d
 
 # Frontend: http://localhost:8080
-# Backend API: http://localhost:8000/api
+# Backend API: http://localhost:8080/api
 # Health check: http://localhost:8000/health
 ```
 
